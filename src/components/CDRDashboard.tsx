@@ -224,7 +224,7 @@ export const CDRDashboard: React.FC<CDRDashboardProps> = ({
                 paddingAngle={5}
                 dataKey="value"
               >
-                {stats.top8Models.map((_entry, index) => (
+                {stats.top8Models.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
