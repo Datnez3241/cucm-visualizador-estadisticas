@@ -6,11 +6,13 @@ import { exportToCSV, exportToExcel } from '../utils/exportUtils';
 interface CDRTableProps {
   records: DeviceRecord[];
   onRowClick: (record: DeviceRecord) => void;
+  onUpdateRecord: (record: DeviceRecord) => void;
 }
 
 export const CDRTable: React.FC<CDRTableProps> = ({
   records,
-  onRowClick
+  onRowClick,
+  onUpdateRecord
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
@@ -51,6 +53,9 @@ export const CDRTable: React.FC<CDRTableProps> = ({
               Device Name
             </th>
             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Description
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Model
             </th>
             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -65,27 +70,38 @@ export const CDRTable: React.FC<CDRTableProps> = ({
           </tr>
         </thead>
         <tbody className="bg-white divide-y divide-gray-200">
-          {currentRecords.map((record, index) => <tr key={index} onClick={() => onRowClick(record)} className="hover:bg-gray-50 cursor-pointer transition-colors">
+          {currentRecords.map((record, index) => <tr key={index} className="hover:bg-gray-50 transition-colors">
             <td className="px-6 py-4 whitespace-nowrap text-sm">
-              <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${record.status === 'Registered' ? 'bg-green-100 text-green-800' :
+              <select
+                value={record.status}
+                onChange={(e) => onUpdateRecord({ ...record, status: e.target.value })}
+                className={`px-2 py-1 text-xs leading-5 font-semibold rounded-full border-none focus:ring-0 cursor-pointer ${record.status === 'Registered' ? 'bg-green-100 text-green-800' :
                   record.status === 'Unregistered' ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800'
-                }`}>
-                {record.status}
-              </span>
+                  }`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <option value="Registered" className="bg-white text-gray-800">Registered</option>
+                <option value="Unregistered" className="bg-white text-gray-800">Unregistered</option>
+                <option value="None" className="bg-white text-gray-800">None</option>
+                <option value="Unknown" className="bg-white text-gray-800">Unknown</option>
+              </select>
             </td>
-            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">
+            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium cursor-pointer" onClick={() => onRowClick(record)}>
               {record.deviceName}
             </td>
-            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 cursor-pointer" onClick={() => onRowClick(record)}>
+              {record.description}
+            </td>
+            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 cursor-pointer" onClick={() => onRowClick(record)}>
               {record.model}
             </td>
-            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 cursor-pointer" onClick={() => onRowClick(record)}>
               {record.extension}
             </td>
-            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 cursor-pointer" onClick={() => onRowClick(record)}>
               {record.ipAddress}
             </td>
-            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 cursor-pointer" onClick={() => onRowClick(record)}>
               {record.lastActive}
             </td>
           </tr>)}

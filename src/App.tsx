@@ -63,6 +63,18 @@ export function App() {
     });
   }, [records, filters]);
 
+
+  const handleUpdateRecord = (updatedRecord: DeviceRecord) => {
+    setRecords(prevRecords =>
+      prevRecords.map(record =>
+        record === selectedRecord ||
+          (record.deviceName === updatedRecord.deviceName && record.extension === updatedRecord.extension)
+          ? updatedRecord
+          : record
+      )
+    );
+  };
+
   return <div className="min-h-screen bg-gray-100 w-full">
     <header className="bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -89,7 +101,7 @@ export function App() {
           Dispositivos ({filteredRecords.length.toLocaleString()} encontrados)
         </div>
 
-        <CDRTable records={filteredRecords} onRowClick={setSelectedRecord} />
+        <CDRTable records={filteredRecords} onRowClick={setSelectedRecord} onUpdateRecord={handleUpdateRecord} />
       </>}
     </main>
     <CDRDetailPanel record={selectedRecord} onClose={() => setSelectedRecord(null)} />
